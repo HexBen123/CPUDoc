@@ -301,9 +301,9 @@ private int EmptyTags()
             CPUModelID = 0;
             CPUFamilyID = 0;
             CPUStepping = 0;
-            ToggleN0 = "Toggle NumaZero";
-            TogglePSA = "Toggle PowerSaverActive";
-            ToggleSSH = "Toggle SysSetHack";
+            ToggleN0 = Localization.Get("ToggleNumaZero");
+            TogglePSA = Localization.Get("TogglePowerSaverActive");
+            ToggleSSH = Localization.Get("ToggleSysSetHack");
 
             cpuTload = new int[ProcessorInfo.LogicalCoresCount];
             cpuCparked = new System.Windows.Media.Brush[ProcessorInfo.PhysicalCoresCount];
@@ -1088,8 +1088,8 @@ private int EmptyTags()
                 
                 if (IntelTurboModeAvailable)
                 {
-                    string _CPULabel = "Turbo Mode: ";
-                    _CPULabel += IntelTurboMode ? "Enabled" : "Disabled";
+                    string _CPULabel = Localization.Get("TurboModeLabel");
+                    _CPULabel += IntelTurboMode ? Localization.Get("Enabled") : Localization.Get("Disabled");
                     CPULabel += $"\n{_CPULabel}";
                 }
 
@@ -4027,11 +4027,11 @@ private int EmptyTags()
                 //if (App.thrThreadBooster.ThreadState == System.Threading.ThreadState.Running || App.thrThreadBooster.ThreadState == System.Threading.ThreadState.Background || App.tbtimer.Enabled == true)
                 if (App.thrThreadBoosterRunning)
                 {
-                    ThreadBoosterButton = "Stop";
+                    ThreadBoosterButton = Localization.Get("Stop");
                 }
                 else
                 {
-                    ThreadBoosterButton = "Start";
+                    ThreadBoosterButton = Localization.Get("Start");
                 }
                 OnChange("ThreadBoosterStatus");
                 OnChange("ThreadBoosterButton");
@@ -4046,8 +4046,8 @@ private int EmptyTags()
             {
                 bool _sleep = App.IsPwrSuspendAllowed();
                 bool _hibern = App.IsPwrHibernateAllowed();
-                SleepAllowed = _sleep ? "System Standby is available" : "System Standby is disabled";
-                HiberAllowed = _hibern ? "Hibernation is available" : "Hibernation is disabled";
+                SleepAllowed = _sleep ? Localization.Get("SystemStandbyAvailable") : Localization.Get("SystemStandbyDisabled");
+                HiberAllowed = _hibern ? Localization.Get("HibernationAvailable") : Localization.Get("HibernationDisabled");
 
                 OnChange("SleepAllowed");
                 OnChange("HiberAllowed");
@@ -4059,12 +4059,12 @@ private int EmptyTags()
         {
             try
             {
-                SSHStatus = _status == true ? $"Enabled" : "Disabled";
+                SSHStatus = _status == true ? Localization.Get("Enabled") : Localization.Get("Disabled");
                 int _totallogicals = ThreadBooster.CountBits(ThreadBooster.defFullBitMask);
                 //int _activelogicals = ThreadBooster.CountBits(App.SysCpuSetMask) == 0 ? _totallogicals : ThreadBooster.CountBits(App.SysCpuSetMask);
                 //if (_status == true) SSHStatus = App.thrSysRunning && App.pactive.SysSetHack ? $"{SSHStatus} {_activelogicals}/{_totallogicals}" : $"{SSHStatus} (Inactive)";
-                if (_status == true) SSHStatus = App.thrSysRunning && App.pactive.SysSetHack ? $"{SSHStatus} {ProcessorInfo.EnabledLogicals}/{_totallogicals}" : $"{SSHStatus} (Inactive)";
-                SSHStatus = App.thrThreadBoosterRunning ? SSHStatus : $"<Inactive> {SSHStatus}";
+                if (_status == true) SSHStatus = App.thrSysRunning && App.pactive.SysSetHack ? $"{SSHStatus} {ProcessorInfo.EnabledLogicals}/{_totallogicals}" : $"{SSHStatus} {Localization.Get("InactiveParen")}";
+                SSHStatus = App.thrThreadBoosterRunning ? SSHStatus : $"{Localization.Get("InactiveBracket")} {SSHStatus}";
             }
             catch { }
         }
@@ -4074,8 +4074,8 @@ private int EmptyTags()
             try
             {
                 UpdateSSHStatus(_status);
-                ToggleSSH = _status ? $"ON: Toggle to disable SSH" : "OFF: Toggle to enable SSH";
-                App.StripItemToggleSSH.Text = _status ? $"ON: Toggle to disable SSH" : "OFF: Toggle to enable SSH";
+                ToggleSSH = _status ? Localization.Get("OnToggleDisableSsh") : Localization.Get("OffToggleEnableSsh");
+                App.StripItemToggleSSH.Text = _status ? Localization.Get("OnToggleDisableSsh") : Localization.Get("OffToggleEnableSsh");
                 App.StripItemToggleSSH.Checked = _status;
                 OnChange("SSHStatus");
                 OnChange("ToggleSSH");
@@ -4091,21 +4091,21 @@ private int EmptyTags()
                 if (_status)
                 {
                     PSABias = App.GetPSABiasLabel();
-                    sleep = App.psact_deep_b ? " [Deep Sleep]" : App.psact_light_b ? " [Light Sleep]" : "";
-                    mode = ThreadBooster.GameMode ? " [GameMode]" : ThreadBooster.ActiveMode ? " [ActiveMode]" : "";
-                    mode += ThreadBooster.FocusAssist ? " [FocusAssist]" : "";
-                    mode += ThreadBooster.UserNotification ? " [UserNotification]" : "";
-                    mode += ThreadBooster.PLEvtPerfMode ? " [PL PerfMode]" : "";
+                    sleep = App.psact_deep_b ? Localization.Get("DeepSleepBracket") : App.psact_light_b ? Localization.Get("LightSleepBracket") : "";
+                    mode = ThreadBooster.GameMode ? Localization.Get("GameModeBracket") : ThreadBooster.ActiveMode ? Localization.Get("ActiveModeBracket") : "";
+                    mode += ThreadBooster.FocusAssist ? Localization.Get("FocusAssistBracket") : "";
+                    mode += ThreadBooster.UserNotification ? Localization.Get("UserNotificationBracket") : "";
+                    mode += ThreadBooster.PLEvtPerfMode ? Localization.Get("ProcessLassoPerfModeBracket") : "";
                     if (App.pactive.SelectedPersonality == 1)
                     {
                         mode += App.pactive.SelectedPersonality == 1 ? $" [{ThreadBooster.CurrentOverlay}]" : "";
                     }
                 }
 
-                if (App.PPImportErrStatus) sleep = "[Error Initialization]";
-                PSAStatus = _status ? $"Enabled {PSABias}{sleep}{mode}" : "Disabled";
-                TogglePSA = _status ? $"ON: Toggle to disable PSA" : "OFF: Toggle to enable PSA";
-                PSAStatus = App.psact_b ? PSAStatus : $"<Inactive> {PSAStatus}";
+                if (App.PPImportErrStatus) sleep = Localization.Get("ErrorInitializationBracket");
+                PSAStatus = _status ? $"{Localization.Get("Enabled")} {PSABias}{sleep}{mode}" : Localization.Get("Disabled");
+                TogglePSA = _status ? Localization.Get("OnToggleDisablePsa") : Localization.Get("OffToggleEnablePsa");
+                PSAStatus = App.psact_b ? PSAStatus : $"{Localization.Get("InactiveBracket")} {PSAStatus}";
             }
             catch { }
         }
@@ -4114,7 +4114,7 @@ private int EmptyTags()
             try
             {
                 UpdatePSAStatus(_status);
-                App.StripItemTogglePSA.Text = _status ? $"ON: Toggle to disable PSA" : "OFF: Toggle to enable PSA";
+                App.StripItemTogglePSA.Text = _status ? Localization.Get("OnToggleDisablePsa") : Localization.Get("OffToggleEnablePsa");
                 App.StripItemTogglePSA.Checked = _status;
                 OnChange("PSAStatus");
                 OnChange("PSABias");
@@ -4126,9 +4126,9 @@ private int EmptyTags()
         {
             try
             {
-                N0Status = _status ? $"Enabled" : "Disabled";
-                if (_status == true) N0Status = App.numazero_b ? $"{N0Status} Selected: {App.n0enabledT0.Count() + App.n0enabledT1.Count()}T Excluded: {App.n0disabledT0.Count() + App.n0disabledT1.Count()}T" : $"{N0Status} (Inactive)";
-                N0Status = App.thrThreadBoosterRunning ? N0Status : $"<Inactive> {N0Status}";
+                N0Status = _status ? Localization.Get("Enabled") : Localization.Get("Disabled");
+                if (_status == true) N0Status = App.numazero_b ? $"{N0Status} {Localization.Format("NumaZeroSelectedExcludedFormat", App.n0enabledT0.Count() + App.n0enabledT1.Count(), App.n0disabledT0.Count() + App.n0disabledT1.Count())}" : $"{N0Status} {Localization.Get("InactiveParen")}";
+                N0Status = App.thrThreadBoosterRunning ? N0Status : $"{Localization.Get("InactiveBracket")} {N0Status}";
             }
             catch { }
         }
@@ -4137,10 +4137,10 @@ private int EmptyTags()
             try
             {
                 UpdateN0Status(_status);
-                ToggleN0 = _status ? $"ON: Toggle to disable NumaZero" : "OFF: Toggle to enable NumaZero";
+                ToggleN0 = _status ? Localization.Get("OnToggleDisableNumaZero") : Localization.Get("OffToggleEnableNumaZero");
                 OnChange("ToggleN0");
                 OnChange("N0Status");
-                App.StripItemToggleNumaZero.Text = _status ? $"ON: Toggle to disable NumaZero" : "OFF: Toggle to enable NumaZero";
+                App.StripItemToggleNumaZero.Text = _status ? Localization.Get("OnToggleDisableNumaZero") : Localization.Get("OffToggleEnableNumaZero");
                 App.StripItemToggleNumaZero.Checked = _status;
                 /*
                 if (App.Current.Dispatcher.CheckAccess())

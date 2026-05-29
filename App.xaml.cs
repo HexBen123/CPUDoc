@@ -82,6 +82,11 @@ namespace CPUDoc
 
     public partial class App : Application
     {
+        public App()
+        {
+            Localization.ConfigureFromSystemCulture();
+        }
+
         public static readonly string AutoUpdaterUrl = "https://raw.githubusercontent.com/mann1x/CPUDoc/master/CPUDoc/AutoUpdaterCPUDoc.json";
 
         //public static readonly string AutoUpdaterUrl = "https://raw.githubusercontent.com/mann1x/CPUDoc/master/CPUDoc/AutoUpdaterCPUDocTest.json";
@@ -1765,12 +1770,12 @@ namespace CPUDoc
             }
             catch (Exception ex)
             {
-                string errorMessage = "Can't lock INI files, please close any text editor which could have them open and double check changes if you made some manually";
+                string errorMessage = Localization.Get("ConfigLockError");
                 LogExError($"ConfigInit exception: {ex.Message}", ex);
                 //Thread.Sleep(1000);
                 //AppReboot(errorMessage);
                 
-                if (Task.Run(() => MessageBox.Show(errorMessage, "CPUDoc Error", MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
+                if (Task.Run(() => MessageBox.Show(errorMessage, Localization.Get("CPUDocError"), MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
                 {
                     QuitApplication();
                     Current.Shutdown();
@@ -2037,8 +2042,8 @@ namespace CPUDoc
             }
             catch (Exception ex)
             {
-                string errorMessage = string.Format("CPUDoc: an exception occurred when parsing the command line arguments: {0}", ex.Message);
-                if (Task.Run(() => MessageBox.Show(errorMessage, "CPUDoc Error", MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
+                string errorMessage = Localization.Format("CommandLineArgumentsErrorFormat", ex.Message);
+                if (Task.Run(() => MessageBox.Show(errorMessage, Localization.Get("CPUDocError"), MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
                 {
                     QuitApplication();
                     Current.Shutdown();
@@ -2062,8 +2067,8 @@ namespace CPUDoc
             }
             catch (Exception ex)
             {
-                string errorMessage = string.Format("CPUDoc: an exception occurred when checking the run mutex: {0}", ex.Message);
-                if (Task.Run(() => MessageBox.Show(errorMessage, "CPUDoc Error", MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
+                string errorMessage = Localization.Format("RunMutexErrorFormat", ex.Message);
+                if (Task.Run(() => MessageBox.Show(errorMessage, Localization.Get("CPUDocError"), MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
                 {
                     QuitApplication();
                     Current.Shutdown();
@@ -2451,21 +2456,21 @@ namespace CPUDoc
                 StripItemToggleSSH.Size = new System.Drawing.Size(201, 22);
                 StripItemToggleSSH.BackColor = backcolor;
                 StripItemToggleSSH.ForeColor = forecolor;
-                StripItemToggleSSH.Text = "Toggle SSH";
+                StripItemToggleSSH.Text = Localization.Get("ToggleSsh");
                 StripItemToggleSSH.Click += new System.EventHandler(trayIcon_ToggleSSH);
 
                 StripItemTogglePSA.Name = "StripItemTogglePSA";
                 StripItemTogglePSA.Size = new System.Drawing.Size(201, 22);
                 StripItemTogglePSA.BackColor = backcolor;
                 StripItemTogglePSA.ForeColor = forecolor;
-                StripItemTogglePSA.Text = "Toggle PSA";
+                StripItemTogglePSA.Text = Localization.Get("TogglePsa");
                 StripItemTogglePSA.Click += new System.EventHandler(trayIcon_TogglePSA);
 
                 StripItemToggleNumaZero.Name = "StripItemToggleNumaZero";
                 StripItemToggleNumaZero.Size = new System.Drawing.Size(201, 22);
                 StripItemToggleNumaZero.BackColor = backcolor;
                 StripItemToggleNumaZero.ForeColor = forecolor;
-                StripItemToggleNumaZero.Text = "Toggle NumaZero";
+                StripItemToggleNumaZero.Text = Localization.Get("ToggleNumaZero");
                 StripItemToggleNumaZero.Click += new System.EventHandler(trayIcon_ToggleNumaZero);
 
                 StripItemSeparator2.Name = "StripItemSeparator2";
@@ -2476,7 +2481,7 @@ namespace CPUDoc
                 StripItemQuit.Size = new System.Drawing.Size(201, 22);
                 StripItemQuit.BackColor = backcolor;
                 StripItemQuit.ForeColor = forecolor;
-                StripItemQuit.Text = "Exit Application";
+                StripItemQuit.Text = Localization.Get("ExitApplication");
                 StripItemQuit.Click += new System.EventHandler(trayIcon_Quit);
 
                 Guid tb_guid = new Guid("B8CBF7A2-482F-4097-B491-B3309FB38915");
@@ -2537,9 +2542,9 @@ namespace CPUDoc
         void OnDispatcherUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
         {
             Application_Cleanup();
-            string errorMessage = string.Format("CPUDoc: an unhandled exception occurred: {0}", e.Exception.Message);
+            string errorMessage = Localization.Format("UnhandledExceptionErrorFormat", e.Exception.Message);
             //PSAPlanDisable();
-            if (Task.Run(() => MessageBox.Show(errorMessage, "CPUDoc Error", MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
+            if (Task.Run(() => MessageBox.Show(errorMessage, Localization.Get("CPUDocError"), MessageBoxButton.OK, MessageBoxImage.Error)).Result == MessageBoxResult.OK)
             {
                 if (logger_b)
                 {
@@ -2601,7 +2606,7 @@ namespace CPUDoc
         }
         public static string GetPSABiasLabel()
         {
-            return (App.PSABiasCurrent == 0) ? " [Economizer]" : (App.PSABiasCurrent == 1) ? " [Standard]" : (App.PSABiasCurrent == 2) ? " [Booster]" : " [Error]";
+            return (App.PSABiasCurrent == 0) ? Localization.Get("BiasEconomizer") : (App.PSABiasCurrent == 1) ? Localization.Get("BiasStandard") : (App.PSABiasCurrent == 2) ? Localization.Get("BiasBooster") : Localization.Get("BiasError");
         }
         public void PSAInit()
         {

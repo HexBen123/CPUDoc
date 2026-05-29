@@ -19,7 +19,7 @@
         Title="{Binding Title}">
     <Window.Resources>
         <!-- Ensure OkCommand is defined as a static resource if not available as a static property -->
-        <RoutedUICommand x:Key="OkCommand" Text="Ok" />
+        <RoutedUICommand x:Key="OkCommand" Text="{local:Loc Ok}" />
     </Window.Resources>
     <Window.Template>
         <ControlTemplate TargetType="Window">
@@ -32,12 +32,12 @@
                 <StackPanel Grid.Row="1"
                     Orientation="Horizontal"
                     HorizontalAlignment="Center">
-                    <Button Content="Ok"
+                    <Button Content="{local:Loc Ok}"
                             IsDefault="True"
                             Command="{StaticResource OkCommand}" 
                             Margin="{adonisUi:Space}"
                             />
-                    <Button Content="Cancel"
+                    <Button Content="{local:Loc Cancel}"
                             Margin="{adonisUi:Space}"
                             IsCancel="True" />
                 </StackPanel>

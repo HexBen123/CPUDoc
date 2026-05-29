@@ -16,11 +16,11 @@
         >
         <MenuItem Header="{Binding Version}" Command="{Binding ShowWindowCommand}"/>
         <Separator />
-        <MenuItem Header="Toggle SysSetHack" Command="{Binding ToggleSSHCommand}" x:Name="ToggleSSH"/>
-        <MenuItem Header="Toggle PowerSaverActive" Command="{Binding TogglePSACommand}" x:Name="TogglePSA"/>
-        <MenuItem Header="Toggle NumaZero" Command="{Binding ToggleNumaZeroCommand}" x:Name="ToggleN0"/>
+        <MenuItem Header="{local:Loc ToggleSysSetHack}" Command="{Binding ToggleSSHCommand}" x:Name="ToggleSSH"/>
+        <MenuItem Header="{local:Loc TogglePowerSaverActive}" Command="{Binding TogglePSACommand}" x:Name="TogglePSA"/>
+        <MenuItem Header="{local:Loc ToggleNumaZero}" Command="{Binding ToggleNumaZeroCommand}" x:Name="ToggleN0"/>
         <Separator />
-        <MenuItem Header="Exit" Command="{Binding ExitApplicationCommand}" />
+        <MenuItem Header="{local:Loc Exit}" Command="{Binding ExitApplicationCommand}" />
     </ContextMenu>
 
     <tb:TaskbarIcon

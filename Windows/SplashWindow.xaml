@@ -9,7 +9,7 @@
         xmlns:i="http://schemas.microsoft.com/expression/2010/interactivity" 
         xmlns:cpudoc="clr-namespace:CPUDoc" d:DataContext="{d:DesignInstance Type=cpudoc:SplashInfo}"
         mc:Ignorable="d"
-        Title="SplashWindow"
+        Title="{cpudoc:Loc SplashWindowTitle}"
         Height="96"
         Width="280"
         ShowInTaskbar="False"

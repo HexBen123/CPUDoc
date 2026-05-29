@@ -5,11 +5,11 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:CPUDoc"
         mc:Ignorable="d"
-        Title="CPUDoc Error" Height="450" Width="600">
+        Title="{local:Loc CPUDocError}" Height="450" Width="600">
     <Grid>
         <StackPanel>
             <TextBlock x:Name="description" ></TextBlock>
-            <Button x:Name="btnContinue" Content="Continue"></Button>
+            <Button x:Name="btnContinue" Content="{local:Loc Continue}"></Button>
         </StackPanel>
     </Grid>
 </Window>

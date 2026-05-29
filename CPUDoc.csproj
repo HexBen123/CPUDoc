@@ -81,7 +81,6 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="NLog" Version="6.0.5" />
     <PackageReference Include="OSVersionExt" Version="3.0.0" />
-    <PackageReference Include="PowerManagerAPI-new101" Version="1.0.0" />
     <PackageReference Include="regXwild" Version="1.4.0" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
     <PackageReference Include="System.IO.Pipes.AccessControl" Version="5.0.0" />
@@ -117,6 +116,10 @@
     </Reference>
     <Reference Include="ManagedBass.Wasapi">
       <HintPath>Common\ManagedBass\ManagedBass.Wasapi.dll</HintPath>
+    </Reference>
+    <Reference Include="PowerManagerAPI-new101">
+      <HintPath>lib\PowerManagerAPI-new101.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="ZenStates-Core">
       <HintPath>ZenStates-Core.dll</HintPath>

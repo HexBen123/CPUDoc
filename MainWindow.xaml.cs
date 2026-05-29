@@ -251,7 +251,7 @@ namespace CPUDoc
             }
             finally
             {
-                if (AutoStartTask) BtnAutoStartTaskLabel.Text = "Delete AutoStart Task";
+                if (AutoStartTask) BtnAutoStartTaskLabel.Text = Localization.Get("DeleteAutoStartTask");
 
                 SizeToContent = SizeToContent.WidthAndHeight;
 
@@ -317,9 +317,9 @@ namespace CPUDoc
             cbPLPerfMode.IsChecked = pcurrent.PLPerfMode ? true : false;
             listTurbBoostMode.SelectedIndex = pcurrent.TurboBoostMode;
 
-            SSHStatus.Text = App.pactive.SysSetHack ? "Enabled" : "Disabled";
-            PSAStatus.Text = App.pactive.PowerSaverActive ? "Enabled" : "Disabled";
-            N0Status.Text = App.pactive.NumaZero ? "Enabled" : "Disabled";
+            SSHStatus.Text = App.pactive.SysSetHack ? Localization.Get("Enabled") : Localization.Get("Disabled");
+            PSAStatus.Text = App.pactive.PowerSaverActive ? Localization.Get("Enabled") : Localization.Get("Disabled");
+            N0Status.Text = App.pactive.NumaZero ? Localization.Get("Enabled") : Localization.Get("Disabled");
 
             cbPPT.IsChecked = pcurrent.ZenControlPPTAuto ? true : false;
             cbTDC.IsChecked = pcurrent.ZenControlTDCAuto ? true : false;
@@ -331,9 +331,9 @@ namespace CPUDoc
 
             if (App.systemInfo.ZenStates)
             {
-                if (App.systemInfo.ZenMaxPPT > 0) cbPPT.Content = App.systemInfo.ZenMaxPPT > 0 ? $"Auto PPT (Max: {App.systemInfo.ZenMaxPPT})" : $"Auto PPT";
-                if (App.systemInfo.ZenMaxTDC > 0) cbTDC.Content = App.systemInfo.ZenMaxTDC > 0 ? $"Auto TDC (Max: {App.systemInfo.ZenMaxTDC})" : $"Auto TDC";
-                if (App.systemInfo.ZenMaxEDC > 0) cbEDC.Content = App.systemInfo.ZenMaxEDC > 0 ? $"Auto EDC (Max: {App.systemInfo.ZenMaxEDC})" : $"Auto EDC";
+                if (App.systemInfo.ZenMaxPPT > 0) cbPPT.Content = App.systemInfo.ZenMaxPPT > 0 ? Localization.Format("AutoPptMaxFormat", App.systemInfo.ZenMaxPPT) : Localization.Get("AutoPpt");
+                if (App.systemInfo.ZenMaxTDC > 0) cbTDC.Content = App.systemInfo.ZenMaxTDC > 0 ? Localization.Format("AutoTdcMaxFormat", App.systemInfo.ZenMaxTDC) : Localization.Get("AutoTdc");
+                if (App.systemInfo.ZenMaxEDC > 0) cbEDC.Content = App.systemInfo.ZenMaxEDC > 0 ? Localization.Format("AutoEdcMaxFormat", App.systemInfo.ZenMaxEDC) : Localization.Get("AutoEdc");
             }
 
             if (pcurrent.ZenControlPPThpx.ToString() == "" || pcurrent.ZenControlPPThpx < 1) pcurrent.ZenControlPPThpx = App.systemInfo.ZenMaxPPT > 0 ? App.systemInfo.ZenMaxPPT : App.systemInfo.ZenPPT > 0 ? App.systemInfo.ZenPPT : 142;
@@ -350,7 +350,7 @@ namespace CPUDoc
                 COCountsLabel.Visibility = Visibility.Visible;
             }
 
-            if (App.thrThreadBoosterRunning) BtnThreadBoostLabel.Text = "Stop";
+            if (App.thrThreadBoosterRunning) BtnThreadBoostLabel.Text = Localization.Get("Stop");
 
             Config_Init();
 
@@ -1057,18 +1057,18 @@ namespace CPUDoc
 
         private void BtnThreadBoost_Click(object sender, RoutedEventArgs e)
         {
-            if (BtnThreadBoostLabel.Text == "Start")
+            if (BtnThreadBoostLabel.Text == Localization.Get("Start"))
             {
                 BtnThreadBoost.IsEnabled = false;
                 App.TBStart();
-                BtnThreadBoostLabel.Text = "Stop";
+                BtnThreadBoostLabel.Text = Localization.Get("Stop");
                 BtnThreadBoost.IsEnabled = true;
             }
             else
             {
                 BtnThreadBoost.IsEnabled = false;
                 App.TBStart(1);
-                BtnThreadBoostLabel.Text = "Start";
+                BtnThreadBoostLabel.Text = Localization.Get("Start");
                 BtnThreadBoost.IsEnabled = true;
             }
         }
@@ -1126,7 +1126,7 @@ namespace CPUDoc
             App.LogInfo($"Set diagnostic logging: {App.AppSettings.LogTrace}");
             App.TraceLogging(App.AppSettings.LogTrace);
 
-            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox("For this option to take effect the App must be restarted. Do you want to reboot Application?");
+            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox(Localization.Get("OptionRequiresRestart"));
             switch (result)
             {
                 case AdonisUI.Controls.MessageBoxResult.OK:
@@ -1169,7 +1169,7 @@ namespace CPUDoc
             }
             App.LogInfo($"Set inpoutx64.dll disable: {App.AppSettings.inpoutdlldisable}");
 
-            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox("For this option to take effect the App must be restarted. Do you want to reboot Application?");
+            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox(Localization.Get("OptionRequiresRestart"));
             switch (result)
             {
                 case AdonisUI.Controls.MessageBoxResult.OK:
@@ -1282,7 +1282,7 @@ namespace CPUDoc
             Regex regex = new Regex("[^0-9]+");
             if (regex.IsMatch(e.Text))
             {
-                AdonisUI.Controls.MessageBox.Show("Only positive numbers allowed for PBO Limits!");
+                AdonisUI.Controls.MessageBox.Show(Localization.Get("PositiveNumbersPbo"));
             }
         }
         
@@ -1370,7 +1370,7 @@ namespace CPUDoc
             if (_valid) {
                 if (Int32.Parse(_textbox.Text) < 1) _valid = false;
             }
-            if (!_valid) AdonisUI.Controls.MessageBox.Show($"Only positive numbers allowed for {_itemdesc}!");
+            if (!_valid) AdonisUI.Controls.MessageBox.Show(Localization.Format("PositiveNumbersForFormat", _itemdesc));
             return true;
         }
 
@@ -1465,13 +1465,13 @@ namespace CPUDoc
                     if (App.pactive.ThreadBooster)
                     {
                         BtnThreadBoost.IsEnabled = false;
-                        BtnThreadBoostLabel.Text = "Stop";
+                        BtnThreadBoostLabel.Text = Localization.Get("Stop");
                         BtnThreadBoost.IsEnabled = true;
                     }
                     else
                     {
                         BtnThreadBoost.IsEnabled = false;
-                        BtnThreadBoostLabel.Text = "Start";
+                        BtnThreadBoostLabel.Text = Localization.Get("Start");
                         BtnThreadBoost.IsEnabled = true;
                     }
 
@@ -1491,12 +1491,12 @@ namespace CPUDoc
             }
         }
         
-        private AdonisUI.Controls.MessageBoxResult AppRebootMessageBox(string message = "Do you want to reboot the Application?")
+        private AdonisUI.Controls.MessageBoxResult AppRebootMessageBox(string message = null)
         {
             var messageBox = new MessageBoxModel
             {
-                Text = message,
-                Caption = "Reboot Application Warning",
+                Text = message ?? Localization.Get("DoYouWantRebootApplication"),
+                Caption = Localization.Get("RebootApplicationWarning"),
                 Icon = AdonisUI.Controls.MessageBoxImage.Exclamation,
                 Buttons = AdonisUI.Controls.MessageBoxButtons.OkCancel(),
             };
@@ -1508,7 +1508,7 @@ namespace CPUDoc
         private void ResetSettings_Click(object sender, RoutedEventArgs e)
         {
             App.resetSettings = true;
-            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox("Do you really want to reset the settings and reboot the Application?");
+            AdonisUI.Controls.MessageBoxResult result = AppRebootMessageBox(Localization.Get("ResetSettingsConfirm"));
             switch (result)
             {
                 case AdonisUI.Controls.MessageBoxResult.OK:
@@ -1553,13 +1553,13 @@ namespace CPUDoc
             if (AutoStartTask)
             {
                 DeleteStartTask();
-                BtnAutoStartTaskLabel.Text = "Create AutoStart Task";
+                BtnAutoStartTaskLabel.Text = Localization.Get("CreateAutoStartTask");
                 AutoStartTask = false;
             }
             else
             {
                 CreateStartTask();
-                BtnAutoStartTaskLabel.Text = "Delete AutoStart Task";
+                BtnAutoStartTaskLabel.Text = Localization.Get("DeleteAutoStartTask");
                 AutoStartTask = true;
             }
         }
